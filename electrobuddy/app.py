@@ -5,6 +5,11 @@ from dotenv import load_dotenv
 
 load_dotenv()
 key = os.getenv("GEMINI_API_KEY")
+if not key:
+    try:
+        key = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        key = None
 url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
 system_prompt = (
     "You are ElectroBuddy, a friendly electronics assistant for engineering students. "
